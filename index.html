@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Card</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    .profile-card {
+            background-color: white;
+            max-width: 370px;
+            width: 100%;
+            border-radius: 30%;
+        }
+        .media-cards{
+            gap:10px
+        }
+
+          .social-icon-linkedin {
+            width: 45px;  
+            height: 45px;
+            background-color: #0077b5; 
+            color: white;
+            font-size: 28px; 
+            transition: 0.3s;
+        }
+
+        .social-icon-linkedin:hover {
+            background-color: #005582; 
+            text-decoration: none;
+        }
+
+        .profile-card {
+            border-radius: 25px;   /* rounded corners for the whole card */
+        }
+        .profile-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 36%;
+            width: 100%;
+            background-color: #007bff;
+            z-index: 0; /* keep it behind */
+        }
+
+        .profile-card img {
+            z-index: 1; /* bring it in front */
+        }
+
+        ul.timeline {
+            list-style-type: none;
+            position: relative;
+        }
+        ul.timeline:before {
+            content: ' ';
+            background: #d4d9df;
+            display: inline-block;
+            position: absolute;
+            left: 29px;
+            width: 2px;
+            height: 100%;
+            z-index: 400;
+        }
+        ul.timeline > li {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+        ul.timeline > li:before {
+            content: ' ';
+            background: white;
+            display: inline-block;
+            position: absolute;
+            border-radius: 50%;
+            border: 3px solid #22c0e8;
+            left: 20px;
+            width: 20px;
+            height: 20px;
+            z-index: 400;
+        }
+
+          ul.timeline li {
+            margin-bottom: 20px;
+          }
+
+          /* Style for job title */
+          ul.timeline li a:first-child {
+            font-weight: bold;
+            display: inline-block;
+          }
+        
+
+        @media (max-width: 1000px) {
+            .about-me {
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 330px) {
+            .container.profile-card {
+                max-width: 100% !important;
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .profile-card {
+                width: 100% !important;
+            }
+        }
+
+
+        @media (max-width: 440px) {
+          .timeline li a,
+          .timeline li p {
+            display: block;     /* stack */
+            float: none !important;  /* remove float */
+            text-align: left;   /* align text nicely */
+          }
+
+          .timeline li a.float-right {
+            text-align: left;   /* make the date go below title */
+            color: #888;        /* optional: dim color for contrast */
+            margin-top: 4px;
+            display: block;
+          }
+        }
+
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-primary">
+    <a class="navbar-brand" href="#">Georgekutty Jose</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item active"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
+        <li class="nav-item"><a class="nav-link disabled">Disabled</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main role="main" class="container-fluid container mt-5 pt-5">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class=" d-flex flex-column justify-content-center align-items-center profile-card position-relative container shadow-lg overflow-hidden">
+                <img src="./assets/profile.jpg" class="img-thumbnail rounded-circle w-50 mt-4 z-1">
+                <h4 class="pt-3">Georgekutty Jose</h4>
+                <h6 class="">AI/ML Enthusiast </h6>
+
+                <div class="media-cards d-flex flex-row">
+                    <a href="#" class="social-icon-github">
+                        <i class="fa fa-github" style="font-size:48px;color:red"></i>
+                    </a>
+                    <a href="#" class="d-inline-flex justify-content-center align-items-center rounded-circle social-icon-linkedin ">
+                        <i class="fa fa-linkedin"></i>
+                    </a>
+                </div>
+        
+                <p><a href="mailto:someone@example.com">someone@example.com</a></p>
+
+                <div class="mt-2 mb-4">
+                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 py-2">Download Resume</button>
+                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 py-2">Message Me</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 d-flex flex-column justify-content-center p-4 about-me">
+            <h1 class="text-primary text-decoration-underline">About Me</h1>
+            <p class="text-bg-primary text-wrap text-monospace">
+                 I’m a Backend Developer who loves building reliable systems, but my real spark comes from exploring the world of AI/ML. Even though my professional experience is mostly in backend development, I spend my free time diving into side projects, experimenting with models, and learning how data can power intelligent solutions. I’m passionate about bridging this gap—bringing my backend expertise together with my growing skills in AI/ML—to build smarter, more impactful applications. </p>
+        </div>
+      <div>
+    </div>
+
+    <div class="container mt-2">
+      <div class="row">
+        <div class="col-lg-7 offset-lg-3 col-sm">
+           <h1 class="text-center text-primary">Career</h1>
+            <ul class="timeline">
+              <li>
+                <a href="#"> Software developer </a>
+                <a href="#" class="float-right">1 Jan, 2014 - Current</a>
+                <p>Fusce ullamcorper ligula sit amet quam accumsan aliquet. Sed nulla odio, tincidunt vitae nunc vitae, mollis pharetra velit. Sed nec tempor nibh...</p>
+              </li>
+
+              <li>
+                <a href="#"> Intership </a>
+                <a href="#" class="float-right">1 Sep, 2024 - 21 Dec, 2024</a>
+                <p>Fusce ullamcorper ligula sit amet quam accumsan aliquet. Sed nulla odio, tincidunt vitae nunc vitae, mollis pharetra velit. Sed nec tempor nibh...</p>
+              </li>
+
+              <li>
+                <a href="#"> Bachelor Degree </a>
+                <a href="#" class="float-right">1 Nov, 2020 - 21 July, 2024</a>
+                <p>Fusce ullamcorper ligula sit amet quam accumsan aliquet. Sed nulla odio, tincidunt vitae nunc vitae, mollis pharetra velit. Sed nec tempor nibh...</p>
+              </li>
+
+              <li>
+                <a href="#"> 12th High school </a>
+                <a href="#" class="float-right">1 Nov, 2018 - 21 July, 2020</a>
+                <p>Fusce ullamcorper ligula sit amet quam accumsan aliquet. Sed nulla odio, tincidunt vitae nunc vitae, mollis pharetra velit. Sed nec tempor nibh...</p>
+              </li>
+
+              <li>
+                <a href="#"> 10th preliminary school </a>
+                <a href="#" class="float-right">1 Nov, 2017 - 21 July, 2018</a>
+                <p>Fusce ullamcorper ligula sit amet quam accumsan aliquet. Sed nulla odio, tincidunt vitae nunc vitae, mollis pharetra velit. Sed nec tempor nibh...</p>
+              </li>
+            </ul>
+        </div>
+      </div>
+    </div>
+
+
+<div class="container">
+  <h1 class="text-center text-primary mb-5">My Projects</h1>
+  <div class="row">
+
+    <!-- Project 1 -->
+    <div class="col-lg-4 col-md-6">
+      <div class="card mb-4 shadow-sm">
+        <img class="card-img-top" src="./assets/image-to-blog.png" alt="Image to Blog Converter">
+        <div class="card-body">
+          <h5 class="card-title text-primary">Image to Blog Converter</h5>
+          <p class="card-text">Generates structured blog posts from images using CV + NLP.</p>
+
+          <div class="mb-2">
+            <span class="badge badge-light text-primary">Python</span>
+            <span class="badge badge-light text-primary">Neural Network</span>
+            <span class="badge badge-light text-primary">OpenCV</span>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="btn-group">
+              <button type="button" class="btn btn-outline-primary">Live Demo</button>
+              <button type="button" class="btn btn-dark">GitHub</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="col-lg-4 col-md-6">
+      <div class="card mb-4 shadow-sm">
+        <img class="card-img-top" src="./assets/doctor-recommandation.png" alt="Doctor Recommendation">
+        <div class="card-body">
+          <h5 class="card-title text-primary">Doctor Recommendation</h5>
+          <p class="card-text">Suggests suitable doctors based on symptoms, streamlining healthcare access.</p>
+
+          <div class="mb-2">
+            <span class="badge badge-light text-primary">Python</span>
+            <span class="badge badge-light text-primary">Pandas</span>
+            <span class="badge badge-light text-primary">ML Models</span>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="btn-group">
+              <button type="button" class="btn btn-outline-primary">Live Demo</button>
+              <button type="button" class="btn btn-dark">GitHub</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <div class="col-lg-4 col-md-6  mx-auto">
+      <div class="card mb-4 shadow-sm">
+        <img class="card-img-top" src="./assets/image-to-blog.png" alt="Doctor Recommendation">
+        <div class="card-body">
+          <h5 class="card-title text-primary">Doctor Recommendation</h5>
+          <p class="card-text">Suggests suitable doctors based on symptoms, streamlining healthcare access.</p>
+
+          <div class="mb-2">
+            <span class="badge badge-light text-primary">Python</span>
+            <span class="badge badge-light text-primary">Pandas</span>
+            <span class="badge badge-light text-primary">ML Models</span>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="btn-group">
+              <button type="button" class="btn btn-outline-primary">Live Demo</button>
+              <button type="button" class="btn btn-dark">GitHub</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+  </main>
+  <!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
